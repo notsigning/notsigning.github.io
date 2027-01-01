@@ -7,20 +7,20 @@
 --bg: #190F0F;
 --menu_space: #371E1E;*/
 /*.r{
-    --text:#FBBEBE;
+    --text:#FFBEBE;
     --bg: #190F0F;
 }
 .g{
-    --text:#BEFBBE;
+    --text:#BEFFBE;
     --bg: #0F190F;
 }
 .b{
-    --text:#BEBEFB;
+    --text:#BEBEFF;
     --bg: #0F0F19;
 }*/
 @property --text{
     syntax:'<color>';
-    initial-value: #FBBEBE;
+    initial-value: #FFBEBE;
     inherits:false;
 }
 @property --bg{
@@ -29,24 +29,24 @@
     inherits:false;
 }
 :root{
-    font-family:shinshin;
+    font-family:shinshin,'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: #000000;
 }
 @keyframes rainbow{
     0%{
-        --text:#FBBEBE;
+        --text:#FFBEBE;
         --bg: #190F0F;
     }
     33%{
-        --text:#BEFBBE;
+        --text:#BEFFBE;
         --bg: #0F190F;
     }
     66%{
-        --text:#BEBEFB;
+        --text:#BEBEFF;
         --bg: #0F0F19;
     }
     100%{
-        --text:#FBBEBE;
+        --text:#FFBEBE;
         --bg: #190F0F;
     }
 }
@@ -71,7 +71,10 @@ button:hover{
     border-radius:20px;
     border-color:var(--text);
     border-style:solid;
-    min-height:calc(100vh - 80px);
+    min-height:calc(100vh - 100px);
     color:var(--text);
     background-color: var(--bg);
+}
+a{
+    color:lightsalmon;
 }

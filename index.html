@@ -2,12 +2,13 @@
 <html>
     <head>
         <link rel="stylesheet" href="style.css">
-        <title>test</title>
+        <title>William's fun place</title>
     </head>
     <body>
         <div class="container">
-            
-            hello it's william!<br>
+            <h2>hello it's william!</h2>
+            (not) vibecoder (mdn, stack overflow, and w3schools my goats), class of 2028 (hs), musician (supposedly), badminton season soon to come (gotta lock in soon)<br>
+            <blockquote><i>"the moment i lose my ability to doodle miku on my tests, im washed"</i><br> - me 2026</blockquote>
             what i made (coding) over time (90% of it is on github btw):
             <ul>
                 <li>snake <code>(java.awt + javac.swing)</code></li>
@@ -16,20 +17,25 @@
                 <li>(currently) a resolutions tracker for my school!</li>
                 <li>a glorified 1600-minute timer (iykyk)</li>
             </ul>
-            languages i know: python (barely; continuously forgetting stuff), java, javascript+html+css (no frameworks e.g. react), node (again, no frameworks), c++, GDscript (lol), english, mandarin, a little bit of spanish, can 100% read katakana/hiragana & guess kanji but literally no vocab/grammar knowledge (basically useless)
-            <br>
+            songs: check <a href="https://github.com/notsigning/Multi-Source-Audio-Player/tree/main/Sample%20Songs">my music player's sample songs folder</a>. definitely missing newer stuff so ask me if you're really curious
+            <br><br>
+            languages i know: python (barely; continuously forgetting stuff), java, javascript+html+css (no frameworks e.g. react), node (again, no frameworks), c++, GDscript (lol), english, mandarin, a little bit of spanish, can 100% read katakana/hiragana & guess kanji but literally no vocab/grammar knowledge (so no, i don't actually come close to knowing japanese)
         </div>
-        <footer><button id="cats">fun button</button><input type="range" id="speed-control" min="0.5" max="2" value="1" step="0.1" oninput="changespeed()" hidden></footer>
+        <footer><button id="cats">fun button (plays audio)</button><input type="range" id="speed-control" min="0.5" max="2" value="1" step="0.1" oninput="changespeed()" hidden></footer>
         
         <script>
+          const bgm = new Audio("Stimulating loop.m4a");
+          bgm.loop=true;
           document.getElementById("cats").addEventListener("click",() => {
             if(!document.querySelector(".container").style.animation) {
               document.querySelector(".container").style.animation="1s linear infinite running rainbow";
               document.querySelector("button").style.animation="1s linear infinite running rainbow";
+              bgm.play();
             }
             else {
               document.querySelector(".container").style="";
               document.querySelector("button").style="";
+              bgm.pause();
             }
             
             document.getElementById("speed-control").hidden = !document.getElementById("speed-control").hidden;
@@ -37,12 +43,15 @@
           document.querySelectorAll("button").forEach((i) => {
             i.addEventListener("mouseover",() => {
               const sound = new Audio("Meow.wav");
+              sound.volume=0.5;
               sound.play();
             })
           });
           function changespeed(){
-            document.querySelector(".container").style.animation = document.getElementById("speed-control").value + "s linear infinite running rainbow";
-            document.querySelector("button").style.animation = document.getElementById("speed-control").value + "s linear infinite running rainbow";
+            const speed = document.getElementById("speed-control").value;
+            document.querySelector(".container").style.animation = 1/speed + "s linear infinite running rainbow";
+            document.querySelector("button").style.animation = 1/speed + "s linear infinite running rainbow";
+            bgm.playbackRate = speed;
           }
           // document.querySelector("body").style="animation:2s linear infinite running rainbow;"
         </script>
