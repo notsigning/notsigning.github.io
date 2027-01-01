@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="style.css">
+        <title>test</title>
+    </head>
+    <body>
+        <div class="container">
+            
+            hello it's william!<br>
+            what i made (coding) over time (90% of it is on github btw):
+            <ul>
+                <li>snake <code>(java.awt + javac.swing)</code></li>
+                <li>notepad/task tracker</li>
+                <li>multi-source audio player</li>
+                <li>(currently) a resolutions tracker for my school!</li>
+                <li>a glorified 1600-minute timer (iykyk)</li>
+            </ul>
+            languages i know: python (barely; continuously forgetting stuff), java, javascript+html+css (no frameworks e.g. react), node (again, no frameworks), c++, GDscript (lol), english, mandarin, a little bit of spanish, can 100% read katakana/hiragana & guess kanji but literally no vocab/grammar knowledge (basically useless)
+            <br>
+        </div>
+        <footer><button id="cats">fun button</button><input type="range" id="speed-control" min="0.5" max="2" value="1" step="0.1" oninput="changespeed()" hidden></footer>
+        
+        <script>
+          document.getElementById("cats").addEventListener("click",() => {
+            if(!document.querySelector(".container").style.animation) {
+              document.querySelector(".container").style.animation="1s linear infinite running rainbow";
+              document.querySelector("button").style.animation="1s linear infinite running rainbow";
+            }
+            else {
+              document.querySelector(".container").style="";
+              document.querySelector("button").style="";
+            }
+            
+            document.getElementById("speed-control").hidden = !document.getElementById("speed-control").hidden;
+          });
+          document.querySelectorAll("button").forEach((i) => {
+            i.addEventListener("mouseover",() => {
+              const sound = new Audio("Meow.wav");
+              sound.play();
+            })
+          });
+          function changespeed(){
+            document.querySelector(".container").style.animation = document.getElementById("speed-control").value + "s linear infinite running rainbow";
+            document.querySelector("button").style.animation = document.getElementById("speed-control").value + "s linear infinite running rainbow";
+          }
+          // document.querySelector("body").style="animation:2s linear infinite running rainbow;"
+        </script>
+        
+    </body>
+</html>
